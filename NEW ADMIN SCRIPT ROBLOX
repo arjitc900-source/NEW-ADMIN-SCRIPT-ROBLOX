@@ -1,0 +1,240 @@
+--==================================================
+-- ⏳ LOADING SCREEN
+--==================================================
+
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local RS = game:GetService("RunService")
+local Lighting = game:GetService("Lighting")
+local plr = Players.LocalPlayer
+
+local loadGui = Instance.new("ScreenGui", plr.PlayerGui)
+loadGui.ResetOnSpawn = false
+
+local lf = Instance.new("Frame", loadGui)
+lf.Size = UDim2.new(0,360,0,140)
+lf.Position = UDim2.new(0.5,-180,0.5,-70)
+lf.BackgroundColor3 = Color3.fromRGB(16,16,16)
+lf.Active, lf.Draggable = true, true
+Instance.new("UICorner", lf).CornerRadius = UDim.new(0,14)
+
+local lt = Instance.new("TextLabel", lf)
+lt.Size = UDim2.new(1,0,0,40)
+lt.Text = "Initializing Admin"
+lt.Font = Enum.Font.GothamBold
+lt.TextSize = 20
+lt.TextColor3 = Color3.fromRGB(0,255,150)
+lt.BackgroundTransparency = 1
+
+local bg = Instance.new("Frame", lf)
+bg.Size = UDim2.new(0.9,0,0,20)
+bg.Position = UDim2.new(0.05,0,0,60)
+bg.BackgroundColor3 = Color3.fromRGB(30,30,30)
+Instance.new("UICorner", bg).CornerRadius = UDim.new(0,10)
+
+local bar = Instance.new("Frame", bg)
+bar.Size = UDim2.new(0,0,1,0)
+bar.BackgroundColor3 = Color3.fromRGB(0,255,150)
+Instance.new("UICorner", bar).CornerRadius = UDim.new(0,10)
+
+local pct = Instance.new("TextLabel", lf)
+pct.Size = UDim2.new(1,0,0,30)
+pct.Position = UDim2.new(0,0,0,95)
+pct.Text = "0%"
+pct.BackgroundTransparency = 1
+pct.TextColor3 = Color3.fromRGB(200,200,200)
+
+local p = 0
+while p < 100 do
+    p += math.random(1,3)
+    if p > 72 and p < 78 then
+        pct.Text = "73%"
+        task.wait(math.random(2,4))
+        p = 78
+    end
+    p = math.clamp(p,0,100)
+    bar.Size = UDim2.new(p/100,0,1,0)
+    pct.Text = p.."%"
+    task.wait(math.random(2,5)/100)
+end
+
+task.wait(0.4)
+loadGui:Destroy()
+
+--==================================================
+-- 🔐 KEY SYSTEM
+--==================================================
+
+local KEY_LINK = "https://linkvertise.com/2560389/dZRjCw1nLG7Q?o=sharing"
+local VALID_KEY = "FREE_37101836472992cb"
+local setclipboard = setclipboard or toclipboard or function() end
+
+local keyGui = Instance.new("ScreenGui", plr.PlayerGui)
+keyGui.ResetOnSpawn = false
+
+local kf = Instance.new("Frame", keyGui)
+kf.Size = UDim2.new(0,330,0,200)
+kf.Position = UDim2.new(0.5,-165,0.5,-100)
+kf.BackgroundColor3 = Color3.fromRGB(18,18,18)
+kf.Active, kf.Draggable = true, true
+Instance.new("UICorner", kf).CornerRadius = UDim.new(0,12)
+
+local kt = Instance.new("TextLabel", kf)
+kt.Size = UDim2.new(1,0,0,40)
+kt.Text = "🔐 ENTER KEY"
+kt.TextColor3 = Color3.fromRGB(0,255,150)
+kt.BackgroundTransparency = 1
+kt.TextSize = 20
+
+local kb = Instance.new("TextBox", kf)
+kb.Size = UDim2.new(0.9,0,0,36)
+kb.Position = UDim2.new(0.05,0,0,55)
+kb.PlaceholderText = "Paste key here"
+kb.BackgroundColor3 = Color3.fromRGB(30,30,30)
+kb.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner", kb).CornerRadius = UDim.new(0,8)
+
+local gk = Instance.new("TextButton", kf)
+gk.Size = UDim2.new(0.42,0,0,36)
+gk.Position = UDim2.new(0.05,0,0,110)
+gk.Text = "GET KEY"
+gk.BackgroundColor3 = Color3.fromRGB(35,35,35)
+Instance.new("UICorner", gk).CornerRadius = UDim.new(0,8)
+
+local ck = Instance.new("TextButton", kf)
+ck.Size = UDim2.new(0.42,0,0,36)
+ck.Position = UDim2.new(0.53,0,0,110)
+ck.Text = "CHECK KEY"
+ck.BackgroundColor3 = Color3.fromRGB(35,35,35)
+Instance.new("UICorner", ck).CornerRadius = UDim.new(0,8)
+
+local st = Instance.new("TextLabel", kf)
+st.Size = UDim2.new(1,0,0,30)
+st.Position = UDim2.new(0,0,0,155)
+st.BackgroundTransparency = 1
+
+gk.MouseButton1Click:Connect(function()
+    setclipboard(KEY_LINK)
+    st.Text = "Link copied"
+    st.TextColor3 = Color3.fromRGB(0,255,150)
+end)
+
+ck.MouseButton1Click:Connect(function()
+    if kb.Text == VALID_KEY then
+        st.Text = "Access Granted"
+        st.TextColor3 = Color3.fromRGB(0,255,150)
+        task.wait(0.5)
+        keyGui:Destroy()
+        getgenv().ACCESS = true
+    else
+        st.Text = "Invalid Key"
+        st.TextColor3 = Color3.fromRGB(255,80,80)
+    end
+end)
+
+repeat task.wait() until getgenv().ACCESS
+
+--==================================================
+-- 🧠 SELF ADMIN GUI
+--==================================================
+
+local char = plr.Character or plr.CharacterAdded:Wait()
+local hum = char:WaitForChild("Humanoid")
+local hrp = char:WaitForChild("HumanoidRootPart")
+hum.UseJumpPower = true
+
+plr.CharacterAdded:Connect(function(c)
+    char = c
+    hum = c:WaitForChild("Humanoid")
+    hrp = c:WaitForChild("HumanoidRootPart")
+    hum.UseJumpPower = true
+end)
+
+local gui = Instance.new("ScreenGui", plr.PlayerGui)
+gui.ResetOnSpawn = false
+
+-- Floating circle
+local circle = Instance.new("TextButton", gui)
+circle.Size = UDim2.new(0,55,0,55)
+circle.Position = UDim2.new(0,20,0.5,-30)
+circle.Text = "⚙"
+circle.TextSize = 26
+circle.BackgroundColor3 = Color3.fromRGB(25,25,25)
+circle.TextColor3 = Color3.fromRGB(0,255,150)
+circle.Active, circle.Draggable = true, true
+Instance.new("UICorner", circle).CornerRadius = UDim.new(1,0)
+
+-- Main frame
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0,340,0,330)
+main.Position = UDim2.new(0.5,-170,0.5,-165)
+main.BackgroundColor3 = Color3.fromRGB(18,18,18)
+main.Visible = false
+main.Active, main.Draggable = true, true
+Instance.new("UICorner", main).CornerRadius = UDim.new(0,14)
+
+circle.MouseButton1Click:Connect(function()
+    main.Visible = not main.Visible
+end)
+
+-- Buttons helper
+local function btn(txt,y)
+    local b = Instance.new("TextButton", main)
+    b.Size = UDim2.new(0.9,0,0,32)
+    b.Position = UDim2.new(0.05,0,0,y)
+    b.Text = txt
+    b.BackgroundColor3 = Color3.fromRGB(30,30,30)
+    b.TextColor3 = Color3.new(1,1,1)
+    Instance.new("UICorner", b).CornerRadius = UDim.new(0,8)
+    return b
+end
+
+-- SPEED
+btn("Speed (RUN)",40).MouseButton1Click:Connect(function()
+    hum.WalkSpeed = 60
+end)
+
+-- JUMP FIXED
+btn("Jump (RUN)",80).MouseButton1Click:Connect(function()
+    hum.JumpPower = 80
+end)
+
+-- INFINITE JUMP
+local ij = false
+btn("Infinite Jump (TOGGLE)",120).MouseButton1Click:Connect(function()
+    ij = not ij
+end)
+
+UIS.JumpRequest:Connect(function()
+    if ij then
+        hum:ChangeState(Enum.HumanoidStateType.Jumping)
+    end
+end)
+
+-- NOCLIP
+local nc = false
+btn("Noclip (TOGGLE)",160).MouseButton1Click:Connect(function()
+    nc = not nc
+end)
+
+RS.Stepped:Connect(function()
+    if nc then
+        for _,v in pairs(char:GetDescendants()) do
+            if v:IsA("BasePart") then
+                v.CanCollide = false
+            end
+        end
+    end
+end)
+
+-- GODMODE
+btn("God Mode",200).MouseButton1Click:Connect(function()
+    hum.MaxHealth = math.huge
+    hum.Health = math.huge
+end)
+
+-- FPS BOOST
+btn("FPS Boost",240).MouseButton1Click:Connect(function()
+    Lighting.GlobalShadows = false
+    Lighting.FogEnd = 9e9
+end)
